@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import org.example.project.data.ContextProvider
 import org.example.project.database.DatabaseDriverFactory
 import org.example.project.database.createDatabase
 import org.example.project.util.AndroidContext
@@ -14,6 +15,7 @@ import org.example.project.util.AndroidContext
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidContext.instance = this
+        ContextProvider.context = this
         createDatabase(DatabaseDriverFactory(this))
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)

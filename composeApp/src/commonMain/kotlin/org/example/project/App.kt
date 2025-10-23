@@ -145,6 +145,9 @@ fun App() {
                         viewModel = chatViewModel
                     )
                 }
+                composable(Screen.SettingsScreen.route) {
+                    org.example.project.ui.settings.SettingsScreen()
+                }
             }
         }
 
